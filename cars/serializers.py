@@ -12,6 +12,21 @@ class CarSerializer(serializers.ModelSerializer):
     class Meta:
         model = Cars
         fields = '__all__'
+        extra_kwargs = {
+                'category':{'required':True}
+                        }
+        
+    def validate_year(self, value):
+        if len(str(value)) != 4:
+            raise serializers.ValidationError('Enter the year correctly')
+        if value < 0:
+            raise serializers.ValidationError('Year can not be negative')
+        return value
+
+    def validate_price(self, value):
+        if value < 0:
+            raise serializers.ValidationError('Price can not be negative')
+        return value
 
     def to_representation(self, instance):
         repr = super().to_representation(instance)

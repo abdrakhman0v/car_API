@@ -15,7 +15,7 @@ class CarListCreateAPIView(generics.ListCreateAPIView):
     serializer_class = CarSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
     filter_backends = [DjangoFilterBackend, OrderingFilter]
-    filterset_fields = ['brand','model','year']
+    filterset_fields = ['brand','model','year','category']
     filterset_class = CarsFilter
     ordering_fields = ['brand', 'model', 'price', 'year']
     pagination_class = CarsPagination
@@ -45,7 +45,7 @@ class CategoryListCreateAPIView(generics.ListCreateAPIView):
     pagination_class = CarsPagination
 
     def get_permissions(self):
-        if self.request.method == 'POST':
+        if self.request.method in ['POST', 'PUT', 'PATCH', 'DELETE']:
             permission_classes = [IsAdminUser]
         else:
             permission_classes = [IsAuthenticatedOrReadOnly]
@@ -64,6 +64,7 @@ class CategoryRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView
         else:
             permission_classes = [IsAuthenticatedOrReadOnly]
         return [permission() for permission in permission_classes] 
+
 
 
 

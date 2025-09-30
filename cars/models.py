@@ -16,7 +16,7 @@ class Cars(models.Model):
     price = models.IntegerField(null=True)
     description = models.TextField()
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='cars', blank=True)
-    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='category', null=True)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='category')
 
     def __str__(self):
         return f'{self.brand} {self.model}'
